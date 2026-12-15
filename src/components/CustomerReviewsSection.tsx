@@ -12,10 +12,6 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
-  getReviewCountryMeta,
-  REVIEW_TARGET_COUNTRIES,
-} from '../data/reviewCountries';
-import {
   compressReviewPhoto,
   deleteModerationReview,
   fetchApprovedProductReviews,
@@ -32,6 +28,30 @@ import type {
   ReviewCountryCode,
   ReviewModerationStatus,
 } from '../types/shopify';
+
+const REVIEW_TARGET_COUNTRIES: Array<{
+  code: ReviewCountryCode;
+  name: string;
+  flag: string;
+}> = [
+  { code: 'US', name: 'United States', flag: '🇺🇸' },
+  { code: 'GB', name: 'United Kingdom', flag: '🇬🇧' },
+  { code: 'AE', name: 'United Arab Emirates', flag: '🇦🇪' },
+  { code: 'AU', name: 'Australia', flag: '🇦🇺' },
+  { code: 'SG', name: 'Singapore', flag: '🇸🇬' },
+  { code: 'CA', name: 'Canada', flag: '🇨🇦' },
+];
+
+function getReviewCountryMeta(code: string) {
+  const upper = String(code || 'US').toUpperCase();
+  return (
+    REVIEW_TARGET_COUNTRIES.find((c) => c.code === upper) || {
+      code: 'US' as ReviewCountryCode,
+      name: 'United States',
+      flag: '🇺🇸',
+    }
+  );
+}
 
 interface CustomerReviewsSectionProps {
   productId: string;
