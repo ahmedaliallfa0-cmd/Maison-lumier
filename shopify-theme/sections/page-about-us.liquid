@@ -1,0 +1,32 @@
+<section class="ml-page">
+  <div class="ml-page__header">
+    <div class="ml-container">
+      <p class="ml-eyebrow">Our Story</p>
+      <h1 class="ml-page__title">{{ section.settings.heading }}</h1>
+      <p class="ml-page__lead">{{ section.settings.lead_quote }}</p>
+    </div>
+  </div>
+
+  <div class="ml-container ml-page__body">
+    {% if section.settings.editorial_image != blank %}
+      <div class="ml-about__media">
+        {{ section.settings.editorial_image | image_url: width: 1600 | image_tag: alt: section.settings.heading }}
+      </div>
+    {% endif %}
+    <div class="ml-about__prose">
+      {{ section.settings.story_body }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Us Story",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Everyday Self-Care, Thoughtfully Elevated" },
+    { "type": "textarea", "id": "lead_quote", "label": "Lead Vision Statement", "default": "Maison Lumiere began with a simple vision: making everyday self-care feel more luxurious, accessible, and enjoyable." },
+    { "type": "image_picker", "id": "editorial_image", "label": "Editorial Brand Story Image" },
+    { "type": "richtext", "id": "story_body", "label": "Brand Story", "default": "<p>Developed around beauty, wellness, and thoughtful self-care, Maison Lumiere focuses on calm, tactile tools designed to turn daily rituals into restorative moments.</p>" }
+  ]
+}
+{% endschema %}

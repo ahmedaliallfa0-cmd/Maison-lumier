@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "main": { "type": "main-product", "settings": {} }
+  },
+  "order": ["announcement", "main"]
+}

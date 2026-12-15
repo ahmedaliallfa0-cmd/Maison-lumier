@@ -1,0 +1,31 @@
+<footer class="ml-footer">
+  <div class="ml-container ml-footer__inner">
+    <a href="{{ routes.root_url }}" class="ml-footer__brand">MAISON LUMIERE</a>
+
+    <nav aria-label="Footer navigation" class="ml-footer__nav">
+      <a href="{{ routes.account_login_url }}">Sign In</a>
+      <a href="{{ section.settings.shipping_page_url | default: '/pages/shipping-returns' }}">Shipping &amp; Returns</a>
+      <a href="{{ section.settings.about_page_url | default: '/pages/about-us' }}">About Us</a>
+    </nav>
+
+    <p class="ml-footer__copy">&copy; {{ 'now' | date: '%Y' }} MAISON LUMIERE</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "url",
+      "id": "shipping_page_url",
+      "label": "Shipping & Returns Page URL"
+    },
+    {
+      "type": "url",
+      "id": "about_page_url",
+      "label": "About Us Page URL"
+    }
+  ]
+}
+{% endschema %}

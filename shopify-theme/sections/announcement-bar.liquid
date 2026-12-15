@@ -1,0 +1,51 @@
+{% if section.settings.show_bar %}
+  {% capture bar_text %}
+    {% if section.settings.show_order_count_placeholder %}
+      {{ section.settings.order_count_placeholder }} {{ section.settings.order_count_label }} | {{ section.settings.destinations_text }}
+    {% else %}
+      {{ section.settings.destinations_text }}
+    {% endif %}
+  {% endcapture %}
+  <div class="ml-announcement" role="region" aria-label="Store announcement">
+    <p class="ml-announcement__text">{{ bar_text | strip }}</p>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_order_count_placeholder",
+      "label": "Show configurable order count placeholder",
+      "default": true,
+      "info": "Replace with a genuine order metric or metafield when live."
+    },
+    {
+      "type": "text",
+      "id": "order_count_placeholder",
+      "label": "Daily Order Count Placeholder",
+      "default": "145"
+    },
+    {
+      "type": "text",
+      "id": "order_count_label",
+      "label": "Order Count Label",
+      "default": "ORDERS TODAY"
+    },
+    {
+      "type": "text",
+      "id": "destinations_text",
+      "label": "Shipping Destinations Text",
+      "default": "WE SHIP TO USA | AUSTRALIA | UAE | UNITED KINGDOM"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+<section class="ml-page">
+  <div class="ml-container ml-auth-wrap">
+    <p class="ml-eyebrow">Client Portal</p>
+    <h1 class="ml-page__title">Customer Sign In</h1>
+
+    {% form 'customer_login', class: 'ml-auth-form' %}
+      {{ form.errors | default_errors }}
+
+      <label for="CustomerEmail">Email Address</label>
+      <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+
+      <label for="CustomerPassword">Password</label>
+      <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+
+      <button type="submit" class="ml-btn ml-btn--primary">Sign In</button>
+
+      <p class="ml-auth-links">
+        <a href="{{ routes.account_register_url }}">Create Account</a>
+      </p>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Login",
+  "settings": []
+}
+{% endschema %}

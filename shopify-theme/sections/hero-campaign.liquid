@@ -1,0 +1,54 @@
+<section class="ml-hero">
+  <div class="ml-container ml-hero__grid">
+    <div class="ml-hero__media">
+      {% if section.settings.campaign_image != blank %}
+        {{ section.settings.campaign_image | image_url: width: 1400 | image_tag: alt: section.settings.headline, class: 'ml-hero__img' }}
+      {% else %}
+        <div class="ml-hero__placeholder">Upload Campaign Model Image in Theme Customizer</div>
+      {% endif %}
+    </div>
+    <div class="ml-hero__content">
+      <p class="ml-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="ml-hero__title">{{ section.settings.headline }}</h1>
+      <p class="ml-hero__sub">{{ section.settings.subheadline }}</p>
+      <a href="#main-product" class="ml-btn ml-btn--primary">{{ section.settings.cta_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Campaign",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "campaign_image",
+      "label": "Luxury Campaign Photograph"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Signature Self-Care Edition"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Elevated Lymphatic & Facial Sculpting"
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "Designed to bring calm, spa-grade tactile contour to your morning and evening routine."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Explore the Tool"
+    }
+  ]
+}
+{% endschema %}

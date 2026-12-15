@@ -1,0 +1,60 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maison Lumiere Luxury",
+    "theme_version": "1.0.0",
+    "theme_author": "Maison Lumiere",
+    "theme_documentation_url": "https://help.shopify.com",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Primary Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_ivory",
+        "label": "Soft Ivory Surface",
+        "default": "#FAF8F5"
+      },
+      {
+        "type": "color",
+        "id": "color_obsidian",
+        "label": "Primary Ink / Obsidian",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_turquoise",
+        "label": "Subtle Turquoise Accent",
+        "default": "#1F8A8C"
+      }
+    ]
+  },
+  {
+    "name": "Bundle Discounts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Configure Shopify Automatic Discounts in Shopify Admin > Discounts so cart and checkout match these exact tiers."
+      },
+      {
+        "type": "number",
+        "id": "duo_discount_cents",
+        "label": "2-Product Discount (cents)",
+        "default": 700
+      },
+      {
+        "type": "number",
+        "id": "trio_discount_cents",
+        "label": "3-Product Discount (cents)",
+        "default": 1500
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+<aside class="ml-cart-drawer" data-ml-cart-drawer hidden aria-label="Shopping Bag">
+  <div class="ml-cart-drawer__backdrop" data-ml-cart-close></div>
+  <div class="ml-cart-drawer__panel">
+    <div class="ml-cart-drawer__head">
+      <h2>Your Bag</h2>
+      <button type="button" class="ml-icon-btn" data-ml-cart-close aria-label="Close bag">&times;</button>
+    </div>
+    <div class="ml-cart-drawer__body" data-ml-cart-items></div>
+    <div class="ml-cart-drawer__foot">
+      <div class="ml-cart-drawer__summary" data-ml-cart-summary></div>
+      <a href="{{ routes.cart_url | default: '/checkout' }}" class="ml-btn ml-btn--primary" data-ml-checkout-link>
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

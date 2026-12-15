@@ -1,0 +1,53 @@
+<header class="ml-header">
+  <div class="ml-header__inner">
+    <div aria-hidden="true"></div>
+    <div class="ml-header__brand-wrap">
+      <a href="{{ routes.root_url }}" class="ml-header__brand">
+        {{ section.settings.brand_name | default: 'MAISON LUMIERE' }}
+      </a>
+    </div>
+    <div class="ml-header__actions">
+      <button
+        type="button"
+        class="ml-icon-btn"
+        data-ml-search-open
+        aria-label="Search products"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ml-search-overlay" data-ml-search-overlay hidden>
+    <div class="ml-search-overlay__panel">
+      <form action="{{ routes.search_url }}" method="get" class="ml-search-overlay__form">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search Maison Lumiere tools..."
+          data-ml-search-input
+          autocomplete="off"
+        >
+        <button type="button" class="ml-icon-btn" data-ml-search-close aria-label="Close search">&times;</button>
+      </form>
+      <div class="ml-search-overlay__results" data-ml-search-results></div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Wordmark",
+      "default": "MAISON LUMIERE"
+    }
+  ]
+}
+{% endschema %}

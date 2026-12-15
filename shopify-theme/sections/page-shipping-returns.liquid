@@ -1,0 +1,65 @@
+<section class="ml-page">
+  <div class="ml-page__header">
+    <div class="ml-container">
+      <p class="ml-eyebrow">Client Care &amp; Fulfillment</p>
+      <h1 class="ml-page__title">{{ section.settings.heading }}</h1>
+      <p class="ml-page__intro">{{ section.settings.intro }}</p>
+    </div>
+  </div>
+
+  <div class="ml-container ml-page__body">
+    <h2>International Shipping Destinations</h2>
+    <div class="ml-markets-grid">
+      <div class="ml-market-card"><h3>United States (USA)</h3><p>{{ section.settings.usa_note }}</p></div>
+      <div class="ml-market-card"><h3>Australia (AUS)</h3><p>{{ section.settings.aus_note }}</p></div>
+      <div class="ml-market-card"><h3>United Arab Emirates (UAE)</h3><p>{{ section.settings.uae_note }}</p></div>
+      <div class="ml-market-card"><h3>United Kingdom (UK)</h3><p>{{ section.settings.uk_note }}</p></div>
+    </div>
+
+    <div class="ml-policy-block">
+      <h2>Order Processing Information</h2>
+      <p>{{ section.settings.processing_policy }}</p>
+    </div>
+
+    <div class="ml-policy-block">
+      <h2>Shipping Rates &amp; Delivery Information</h2>
+      <p>{{ section.settings.shipping_policy }}</p>
+    </div>
+
+    <div class="ml-policy-block">
+      <h2>Tracking Information</h2>
+      <p>{{ section.settings.tracking_policy }}</p>
+    </div>
+
+    <div class="ml-policy-block">
+      <h2>Returns Policy &amp; Refund Information</h2>
+      <p>{{ section.settings.returns_policy }}</p>
+      <p>{{ section.settings.refund_policy }}</p>
+    </div>
+
+    <div class="ml-policy-block">
+      <h2>Support Contact</h2>
+      <p>Email: <a href="mailto:{{ section.settings.support_email }}">{{ section.settings.support_email }}</a></p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping & Returns Page",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Page Heading", "default": "Shipping & Returns" },
+    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Policy details below can be tailored to match your supplier and Shopify Shipping settings." },
+    { "type": "textarea", "id": "usa_note", "label": "USA Shipping Note", "default": "Configured via Shopify Shipping Zones for United States orders." },
+    { "type": "textarea", "id": "aus_note", "label": "Australia Shipping Note", "default": "Tracked international dispatch across Australia." },
+    { "type": "textarea", "id": "uae_note", "label": "UAE Shipping Note", "default": "Tracked courier delivery across the United Arab Emirates." },
+    { "type": "textarea", "id": "uk_note", "label": "UK Shipping Note", "default": "Tracked international delivery across the United Kingdom." },
+    { "type": "textarea", "id": "processing_policy", "label": "Order Processing Policy", "default": "Enter your supplier handling window here." },
+    { "type": "textarea", "id": "shipping_policy", "label": "Shipping Rates & Transit Policy", "default": "Shipping rates and estimates are calculated at checkout based on destination." },
+    { "type": "textarea", "id": "tracking_policy", "label": "Tracking Policy", "default": "Tracking numbers are emailed automatically once your order is fulfilled." },
+    { "type": "textarea", "id": "returns_policy", "label": "Returns Policy", "default": "Enter your return eligibility window and item condition requirements here." },
+    { "type": "textarea", "id": "refund_policy", "label": "Refund Policy", "default": "Enter your refund processing details and payment method timeline here." },
+    { "type": "text", "id": "support_email", "label": "Support Email", "default": "ahmedaliallfa0@gmail.com" }
+  ]
+}
+{% endschema %}

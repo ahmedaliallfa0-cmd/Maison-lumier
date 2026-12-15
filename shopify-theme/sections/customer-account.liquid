@@ -1,0 +1,38 @@
+<section class="ml-page">
+  <div class="ml-container ml-page__body">
+    <div class="ml-account-head">
+      <div>
+        <p class="ml-eyebrow">Client Portal</p>
+        <h1 class="ml-page__title">Welcome, {{ customer.first_name | default: customer.email }}</h1>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="ml-btn">Sign Out</a>
+    </div>
+
+    <h2>Order History</h2>
+    {% if customer.orders.size > 0 %}
+      <div class="ml-orders-list">
+        {% for order in customer.orders %}
+          <div class="ml-order-card">
+            <div>
+              <strong>Order {{ order.name }}</strong>
+              <span>{{ order.created_at | date: '%B %d, %Y' }}</span>
+            </div>
+            <div>
+              <span>{{ order.fulfillment_status_label }}</span>
+              <strong>{{ order.total_price | money }}</strong>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>You have not placed any orders yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Account",
+  "settings": []
+}
+{% endschema %}

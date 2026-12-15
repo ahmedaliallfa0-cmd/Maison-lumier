@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "hero-campaign", "settings": {} },
+    "announcement": { "type": "announcement-bar", "settings": {} },
+    "main_product": { "type": "main-product", "settings": {} }
+  },
+  "order": ["hero", "announcement", "main_product"]
+}

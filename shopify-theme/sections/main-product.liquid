@@ -1,0 +1,105 @@
+{% assign target_product = product | default: section.settings.featured_product %}
+{% assign current_variant = target_product.selected_or_first_available_variant %}
+{% assign unit_price_cents = current_variant.price | default: 2599 %}
+
+<section id="main-product" class="ml-pdp" data-ml-pdp data-variant-id="{{ current_variant.id }}" data-unit-price="{{ unit_price_cents }}">
+  <div class="ml-container ml-pdp__grid">
+    <div class="ml-pdp__gallery">
+      <div class="ml-pdp__main-media">
+        {% if target_product.featured_image %}
+          {{ target_product.featured_image | image_url: width: 1200 | image_tag: class: 'ml-pdp__img', id: 'ml-main-product-img' }}
+        {% endif %}
+      </div>
+      {% if target_product.images.size > 1 %}
+        <div class="ml-pdp__thumbs">
+          {% for img in target_product.images %}
+            <button type="button" class="ml-pdp__thumb" data-ml-thumb="{{ img | image_url: width: 1200 }}">
+              {{ img | image_url: width: 300 | image_tag }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="ml-pdp__info">
+      <p class="ml-eyebrow">Maison Lumiere Ritual Tool</p>
+      <h2 class="ml-pdp__title">{{ target_product.title | default: 'Maison Lumiere 360° Sculpting Massage Tool' }}</h2>
+
+      <div class="ml-pdp__price-row">
+        <span class="ml-pdp__price" data-ml-final-price>$25.99 USD</span>
+        <span class="ml-pdp__compare" data-ml-regular-price hidden></span>
+        <span class="ml-pdp__savings" data-ml-savings-label hidden></span>
+      </div>
+
+      <p class="ml-pdp__desc">
+        {{ target_product.description | default: 'A stylish and convenient massage tool designed to complement your daily self-care and wellness routine.' }}
+      </p>
+
+      <div class="ml-bundles">
+        <p class="ml-bundles__heading">Select Your Bundle Offer</p>
+
+        <button type="button" class="ml-bundle-card" data-ml-bundle-qty="1">
+          <div>
+            <strong>Single Ritual</strong>
+            <span>1 &times; 360&deg; Sculpting Tool</span>
+          </div>
+          <span class="ml-bundle-card__price">$25.99</span>
+        </button>
+
+        <button type="button" class="ml-bundle-card" data-ml-bundle-qty="2">
+          <div>
+            <strong>Duo Set</strong>
+            <span>2 &times; 360&deg; Sculpting Tools &middot; Save $7.00</span>
+          </div>
+          <span class="ml-bundle-card__price">
+            <del>$51.98</del> $44.98
+          </span>
+        </button>
+
+        <button type="button" class="ml-bundle-card ml-bundle-card--featured is-active" data-ml-bundle-qty="3">
+          <div>
+            <strong>Complete Trio &middot; Best Value</strong>
+            <span>3 &times; 360&deg; Sculpting Tools &middot; Save $15.00</span>
+          </div>
+          <span class="ml-bundle-card__price">
+            <del>$77.97</del> $62.97
+          </span>
+        </button>
+      </div>
+
+      <div class="ml-qty-row">
+        <span>Quantity</span>
+        <div class="ml-qty-stepper">
+          <button type="button" data-ml-qty-dec aria-label="Decrease quantity">&minus;</button>
+          <input type="number" min="1" value="3" data-ml-qty-input readonly>
+          <button type="button" data-ml-qty-inc aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="ml-pdp__ctas">
+        <button type="button" class="ml-btn ml-btn--primary" data-ml-add-to-cart>Add to Cart</button>
+        <button type="button" class="ml-btn ml-btn--turquoise" data-ml-buy-now>Buy Now</button>
+      </div>
+
+      <p class="ml-pdp__shipping-note">
+        We ship internationally to United States (USA), Australia (AUS), UAE, and United Kingdom (UK).
+      </p>
+      <p class="ml-pdp__shipping-note">
+        Questions or need help with an order? Email <a href="mailto:ahmedaliallfa0@gmail.com">ahmedaliallfa0@gmail.com</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured Product (for homepage)"
+    }
+  ]
+}
+{% endschema %}
